@@ -1,0 +1,193 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Happiness ❤️</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <div id="stars"></div>
+
+    <button class="music-btn" onclick="toggleMusic()" id="musicBtn">
+        🎵 Play Music
+    </button>
+
+    <audio id="music" loop preload="auto">
+    <source src="{{ url_for('static', filename='birthday.mp3') }}" type="audio/mpeg">
+</audio>
+
+    <!-- WELCOME PAGE -->
+    <section class="page active" id="page1">
+        <div class="content">
+            <div class="main-icon">✨</div>
+            <p class="small">A SPECIAL DAY FOR SOMEONE SPECIAL</p>
+
+            <h1>Hey, My Happiness!</h1>
+
+            <p>
+                Some people make our world beautiful
+                without even trying.
+                Today is all about celebrating YOU.
+            </p>
+
+            <button onclick="nextPage(2)">
+                Begin Your Surprise ❤️
+            </button>
+        </div>
+    </section>
+
+    <!-- SURPRISE PAGE -->
+    <section class="page" id="page2">
+        <div class="content">
+
+            <!-- ANIMATED GIFT BOX -->
+            <div class="gift-scene">
+
+                <div class="cute-sticker" id="cuteSticker">
+                    <div class="hug-characters">🐻‍❄️💗🐻</div>
+                    <div class="hug-caption">A little hug for you! 🥰</div>
+                </div>
+
+                <div class="flying-kisses" id="flyingKisses">
+                    💋 💗 😘 💕
+                </div>
+
+                <div class="gift" id="giftBox" onclick="openGift()">
+                    <div class="gift-lid"></div>
+
+                    <div class="gift-body">
+                        <div class="gift-ribbon"></div>
+                    </div>
+
+                    <div class="gift-bow">🎀</div>
+                    <div class="gift-sparkles">✨</div>
+                </div>
+
+                <button onclick="openGift()" id="openGiftBtn">
+                    Open Your Gift 🎁
+                </button>
+
+                <!-- SPECIAL MESSAGE -->
+                <div id="giftText" class="hidden special-message">
+                    <h2>It's All About You! ❤️</h2>
+
+                    <p>
+                        Because your happiness matters.
+                        And today, you deserve all the beautiful things.
+                    </p>
+
+                    <h3>Sending you the biggest hug! 🧸</h3>
+
+                    <button onclick="nextPage(3)">
+                        Continue 💌
+                    </button>
+                </div>
+
+            </div>
+
+            <h1>A Little Something For You</h1>
+
+            <p>
+                Not an expensive gift.
+                Not something wrapped in paper.
+                Just a little surprise made with feelings.
+            </p>
+
+        </div>
+    </section>
+
+    <!-- LETTER PAGE -->
+    <section class="page" id="page3">
+        <div class="content letter">
+
+            <div class="letter-icon">💌</div>
+
+            <h1>A Few Words From My Heart</h1>
+
+            <p class="letter-text">
+                Dear My Happiness,
+
+                <br><br>
+
+                Today is your special day, and I just want
+                to remind you how wonderful you are.
+
+                <br><br>
+
+                Life is full of unexpected moments,
+                but some people become beautiful parts
+                of our journey.
+
+                <br><br>
+
+                I hope you always find reasons to smile,
+                courage to follow your dreams and strength
+                to overcome every challenge.
+
+                <br><br>
+
+                May your days be filled with laughter,
+                success, peace and countless happy moments.
+
+                <br><br>
+
+                Never stop being the amazing person you are.
+
+                <br><br>
+
+                Happy Birthday, My Happiness! ❤️
+
+                <br><br>
+
+                You deserve the very best.
+            </p>
+
+            <button onclick="nextPage(4)">
+                One Last Surprise 🎂
+            </button>
+        </div>
+    </section>
+
+    <!-- FINAL BIRTHDAY PAGE -->
+    <section class="page" id="page4">
+        <div class="content">
+
+            <h1>Make A Wish! 🌟</h1>
+
+            <div class="cake">🎂</div>
+
+            <p>
+                Another year. New dreams.
+                New adventures. Endless possibilities.
+            </p>
+
+            <button onclick="celebrate()">
+                Celebrate Your Day! 🎉
+            </button>
+
+            <div id="finalText" class="hidden">
+                <h1>HAPPY BIRTHDAY!</h1>
+
+                <div class="big-heart">❤️</div>
+
+                <h2>MY HAPPINESS</h2>
+
+                <p>
+                    Keep smiling. Keep shining.
+                    May life give you everything
+                    your heart wishes for.
+                </p>
+
+                <h2 class="end">With lots of love ✨</h2>
+            </div>
+
+        </div>
+    </section>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>

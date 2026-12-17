@@ -1,0 +1,351 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;500;600;700&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background: radial-gradient(circle at top, #302044, #100d1d 65%, #080711);
+    color: white;
+    font-family: 'Poppins', sans-serif;
+    overflow-x: hidden;
+}
+
+#stars {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.star {
+    position: absolute;
+    color: #ffe5a3;
+    animation: twinkle 3s infinite ease-in-out;
+}
+
+.page {
+    display: none;
+    min-height: 100vh;
+    padding: 90px 20px 40px;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    position: relative;
+    z-index: 1;
+}
+
+.page.active {
+    display: flex;
+    animation: fadeIn 1s ease;
+}
+
+.content {
+    width: 100%;
+    max-width: 650px;
+    margin: auto;
+}
+
+h1 {
+    font-family: 'Great Vibes', cursive;
+    font-size: clamp(50px, 9vw, 78px);
+    color: #f6d58b;
+    margin: 20px 0;
+    text-shadow: 0 0 20px #e7ac58;
+}
+
+h2 {
+    color: #f6d58b;
+    margin: 18px 0;
+}
+
+p {
+    font-size: 15px;
+    line-height: 2;
+    color: #e9dfed;
+    margin: 22px auto;
+    max-width: 500px;
+}
+
+.small {
+    color: #d9bb88;
+    letter-spacing: 3px;
+    font-size: 11px;
+}
+
+.main-icon {
+    font-size: 80px;
+    animation: float 3s infinite ease-in-out;
+}
+
+button {
+    background: linear-gradient(135deg, #a87536, #f0cf83);
+    color: #211327;
+    border: none;
+    padding: 14px 27px;
+    border-radius: 35px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    margin: 15px 5px;
+    transition: 0.3s;
+    box-shadow: 0 0 20px #e9bd6955;
+}
+
+button:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 0 30px #e9bd69;
+}
+
+button:focus-visible {
+    outline: 2px solid #fff1bd;
+    outline-offset: 5px;
+}
+
+.music-btn {
+    position: fixed;
+    top: 18px;
+    right: 15px;
+    z-index: 10;
+    padding: 11px 18px;
+}
+
+.hidden {
+    display: none !important;
+}
+
+.letter {
+    background: #ffffff0b;
+    border: 1px solid #e9bd6944;
+    border-radius: 25px;
+    padding: 35px 28px;
+    box-shadow: 0 0 45px #b38a5222;
+    backdrop-filter: blur(10px);
+}
+
+.letter-icon {
+    font-size: 55px;
+}
+
+.letter-text {
+    text-align: left;
+    font-size: 14px;
+    line-height: 2.1;
+    color: #f4eaf2;
+}
+
+.cake {
+    font-size: 125px;
+    margin: 25px;
+    animation: float 2s infinite ease-in-out;
+}
+
+.big-heart {
+    font-size: 90px;
+    animation: heartbeat 1.5s infinite;
+    margin: 20px;
+}
+
+.end {
+    font-family: 'Great Vibes', cursive;
+    font-size: 38px;
+    color: #f6d58b;
+}
+
+/* GIFT BOX */
+.gift-scene {
+    position: relative;
+    min-height: 430px;
+    padding-top: 15px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+}
+
+.gift {
+    position: relative;
+    width: 120px;
+    height: 105px;
+    margin: 55px auto 18px;
+    cursor: pointer;
+    animation: float 2.2s infinite ease-in-out;
+    z-index: 3;
+}
+
+.gift-ribbon {
+    position: absolute;
+    left: 41px;
+    top: 0;
+    width: 18px;
+    height: 100%;
+    background: #e83d55;
+}
+
+.gift.opened .gift-lid {
+    transform: translate(75px, -100px) rotate(55deg);
+}
+
+.gift.opened .gift-bow {
+    transform: translate(75px, -100px) rotate(55deg);
+}
+.gift-sparkles {
+    position: absolute;
+    z-index: 5;
+    top: -35px;
+    left: 8px;
+    width: 110px;
+    color: #ffe9a6;
+    font-size: 30px;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.gift.opened {
+    animation: none;
+    filter: drop-shadow(0 0 18px #ffd36a);
+}
+
+.gift.opened .gift-lid {
+    transform: translate(65px, -75px) rotate(42deg);
+}
+
+.gift.opened .gift-bow {
+    transform: translate(65px, -75px) rotate(42deg);
+}
+
+.gift.opened .gift-sparkles {
+    opacity: 1;
+    animation: sparkle 700ms infinite alternate;
+}
+
+/* HUGGING STICKER */
+.cute-sticker {
+    position: relative;
+    z-index: 2;
+    opacity: 0;
+    transform: scale(.2) translateY(25px);
+    transition: opacity 650ms ease, transform 650ms ease;
+    margin: 0 auto;
+    pointer-events: none;
+}
+
+.cute-sticker.show {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+}
+
+.hug-characters {
+    font-size: clamp(48px, 12vw, 76px);
+    filter: drop-shadow(0 0 12px #ffc9dc);
+    animation: cuddle 1.2s ease-in-out infinite alternate;
+}
+
+.hug-caption {
+    color: #ffdbeb;
+    font-size: 13px;
+    margin-top: 3px;
+    text-shadow: 0 0 10px #ff8fbd;
+}
+
+/* FLYING KISSES */
+.flying-kisses {
+    position: absolute;
+    top: 15px;
+    left: 0;
+    width: 100%;
+    font-size: 24px;
+    opacity: 0;
+    pointer-events: none;
+    z-index: 6;
+}
+
+.flying-kisses.show {
+    animation: kisses 2.1s ease-out forwards;
+}
+
+/* MESSAGE */
+.special-message {
+    margin: 18px auto 0;
+    padding: 16px 14px;
+    max-width: 540px;
+    border: 1px solid #f6d58b88;
+    border-radius: 22px;
+    background: #ffffff0d;
+    box-shadow: 0 0 28px #e9bd6944;
+    animation: messageReveal 1s ease both;
+}
+
+.special-message h3 {
+    color: #ffd9e8;
+    font-size: 16px;
+}
+
+.celebration-piece {
+    position: fixed;
+    top: -35px;
+    z-index: 20;
+    pointer-events: none;
+    animation: fall 4s linear forwards;
+}
+
+/* ANIMATIONS */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-12px); }
+}
+
+@keyframes twinkle {
+    0%, 100% { opacity: .2; transform: scale(.7); }
+    50% { opacity: 1; transform: scale(1.2); }
+}
+
+@keyframes heartbeat {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.15); }
+}
+
+@keyframes sparkle {
+    from { transform: scale(.8) rotate(-10deg); }
+    to { transform: scale(1.3) rotate(15deg); }
+}
+
+@keyframes cuddle {
+    from { transform: translateY(0) rotate(-2deg); }
+    to { transform: translateY(-7px) rotate(2deg); }
+}
+
+@keyframes kisses {
+    0% { opacity: 0; transform: translateY(25px) scale(.7); }
+    25% { opacity: 1; }
+    100% { opacity: 0; transform: translateY(-100px) scale(1.25); }
+}
+
+@keyframes messageReveal {
+    from { opacity: 0; transform: translateY(22px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fall {
+    to { transform: translateY(110vh) rotate(720deg); opacity: 0; }
+}
+
+/* MOBILE */
+@media (max-width: 600px) {
+    .page { padding: 85px 16px 30px; }
+    .letter { padding: 25px 18px; }
+    .letter-text { font-size: 13px; }
+    p { font-size: 14px; }
+    .music-btn { top: 10px; right: 10px; padding: 10px 14px; }
+    .gift-scene { min-height: 350px; }
+    .special-message { padding: 14px 10px; }
+}
